@@ -1,0 +1,198 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  KEAMANAN
+  BENDAHARA
+  PENGASUH
+  WALI
+}
+
+enum Gender {
+  L
+  P
+}
+
+enum JenisIzin {
+  KELUAR
+  PULANG
+  BEROBAT
+}
+
+// DIAJUKAN          : diajukan wali, menunggu petugas keamanan
+// MENUNGGU_PENGASUH : izin pulang > 3 hari, menunggu pengasuh
+// DISETUJUI         : boleh berangkat
+// DITOLAK           : ditolak keamanan / pengasuh
+// SELESAI           : santri sudah kembali
+enum StatusIzin {
+  DIAJUKAN
+  MENUNGGU_PENGASUH
+  DISETUJUI
+  DITOLAK
+  SELESAI
+}
+
+enum JenisTransaksi {
+  TOPUP
+  AMBIL
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  nama         String
+  phone        String?
+  role         Role
+  aktif        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+
+  anak        Santri[]
+  notifikasi  Notifikasi[]
+  izinDibuat  Izin[]
+  transaksi   Transaksi[]
+  pemanggilan PemanggilanOrtu[]
+}
+
+model TahunAjaran {
+  id    Int     @id @default(autoincrement())
+  nama  String  @unique
+  aktif Boolean @default(false)
+
+  santri Santri[]
+  ujian  PekanUjian[]
+}
+
+model Santri {
+  id            Int     @id @default(autoincrement())
+  nis           String  @unique
+  nama          String
+  gender        Gender
+  kelas         String
+  tahunAjaranId Int
+  waliId        Int
+  saldo         Int     @default(0)
+  poin          Int     @default(0)
+  aktif         Boolean @default(true)
+
+  tahunAjaran TahunAjaran @relation(fields: [tahunAjaranId], references: [id])
+  wali        User        @relation(fields: [waliId], references: [id])
+  penjemput   Penjemput[]
+  izin        Izin[]
+  transaksi   Transaksi[]
+  poinLog     PoinLog[]
+  pemanggilan PemanggilanOrtu[]
+
+  @@index([waliId])
+  @@index([gender])
+}
+
+// Daftar nama yang boleh menjemput santriwati
+model Penjemput {
+  id       Int     @id @default(autoincrement())
+  santriId Int
+  nama     String
+  hubungan String
+  phone    String?
+
+  santri Santri @relation(fields: [santriId], references: [id], onDelete: Cascade)
+  izin   Izin[]
+}
+
+model PekanUjian {
+  id            Int      @id @default(autoincrement())
+  nama          String
+  tahunAjaranId Int
+  mulai         DateTime
+  selesai       DateTime
+
+  tahunAjaran TahunAjaran @relation(fields: [tahunAjaranId], references: [id])
+}
+
+model Izin {
+  id           Int        @id @default(autoincrement())
+  santriId     Int
+  jenis        JenisIzin
+  mulai        DateTime
+  selesai      DateTime
+  alasan       String     @db.Text
+  status       StatusIzin @default(DIAJUKAN)
+  dibuatOlehId Int
+  penjemputId  Int?
+  keluarAt     DateTime?
+  kembaliAt    DateTime?
+  telatMenit   Int        @default(0)
+  catatan      String?    @db.Text
+  ditolakOleh  Role?
+  waDikirim    Boolean    @default(false)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  santri    Santri     @relation(fields: [santriId], references: [id])
+  dibuatOleh User      @relation(fields: [dibuatOlehId], references: [id])
+  penjemput Penjemput? @relation(fields: [penjemputId], references: [id])
+
+  @@index([santriId])
+  @@index([status])
+}
+
+model PoinLog {
+  id        Int      @id @default(autoincrement())
+  santriId  Int
+  izinId    Int?
+  poin      Int
+  alasan    String
+  createdAt DateTime @default(now())
+
+  santri Santri @relation(fields: [santriId], references: [id])
+}
+
+model Transaksi {
+  id           Int            @id @default(autoincrement())
+  santriId     Int
+  jenis        JenisTransaksi
+  jumlah       Int
+  saldoSetelah Int
+  catatan      String?
+  petugasId    Int
+  createdAt    DateTime       @default(now())
+
+  santri  Santri @relation(fields: [santriId], references: [id])
+  petugas User   @relation(fields: [petugasId], references: [id])
+
+  @@index([santriId, createdAt])
+  @@index([createdAt])
+}
+
+model Notifikasi {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  judul     String
+  isi       String   @db.Text
+  dibaca    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dibaca])
+}
+
+// Catatan bahwa petugas keamanan sudah menghubungi orang tua (poin 50 / 100)
+model PemanggilanOrtu {
+  id        Int      @id @default(autoincrement())
+  santriId  Int
+  poin      Int
+  petugasId Int
+  createdAt DateTime @default(now())
+
+  santri  Santri @relation(fields: [santriId], references: [id])
+  petugas User   @relation(fields: [petugasId], references: [id])
+
+  @@index([santriId])
+}
