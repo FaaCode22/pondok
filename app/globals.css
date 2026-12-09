@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;1,9..144,300&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
 :root {
   --p-900: #0b2f23;
   --p-800: #0f3d2e;
@@ -384,3 +386,48 @@ td { border-bottom-color: #eef0f1; }
 /* tombol mata pada kolom password */
 .pw input { padding-right: 3rem; }
 .pw-toggle { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 10px; }
+
+/* Login Pondok Mabar */
+@property --lg-a1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+.lg-halaman { min-height: 100vh; display: grid; place-items: center; overflow: hidden; position: relative; padding: 5rem 1rem 2rem; background: #f4f8f6; color: #14201b; font-family: "Plus Jakarta Sans", sans-serif; }
+.lg-latar { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lg-pola { position: absolute; inset: 0; opacity: .5; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%230b7d5e' stroke-opacity='.10'%3E%3Crect x='6' y='6' width='28' height='28'/%3E%3Crect x='6' y='6' width='28' height='28' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E"); -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse at center, #000 0%, transparent 75%); }
+.lg-merek { position: absolute; top: 1.1rem; left: 1.1rem; display: flex; align-items: center; gap: .55rem; z-index: 2; }
+.lg-logo { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: #0b7d5e; color: #fff; }
+.lg-logo svg { width: 18px; height: 18px; }
+.lg-merek strong { font-size: .95rem; }
+.lg-form-area { width: min(100%, 320px); position: relative; z-index: 2; }
+.lg-form { display: flex; flex-direction: column; align-items: center; gap: 1.6rem; width: 100%; }
+.lg-judul { text-align: center; animation: lg-masuk .5s ease-out both; }
+.lg-judul h1 { font-family: Fraunces, serif; font-weight: 300; font-size: clamp(2.3rem, 7vw, 3.3rem); letter-spacing: -.02em; line-height: 1.08; margin: 0; }
+.lg-judul p { font-size: .92rem; font-weight: 500; color: #5b6862; margin: .8rem 0 0; }
+.lg-error { margin-top: 1rem; padding: .55rem .9rem; border-radius: 999px; background: rgba(255,255,255,.7); color: #9d2e22; font-weight: 700; font-size: .84rem; box-shadow: inset 0 0 0 1px rgba(192,57,43,.3); }
+.lg-isian { width: 100%; animation: lg-masuk .5s ease-out both; }
+.lg-isian[hidden] { display: none; }
+.lg-kaca { position: relative; display: flex; align-items: center; gap: .4rem; padding: .25rem; border-radius: 999px; backdrop-filter: blur(4px); background: linear-gradient(-75deg, rgba(255,255,255,.18), rgba(255,255,255,.55), rgba(255,255,255,.18)); box-shadow: inset 0 .125em .125em rgba(20,32,27,.05), inset 0 -.125em .125em rgba(255,255,255,.6), 0 .25em .125em -.125em rgba(20,32,27,.2), inset 0 0 .1em .25em rgba(255,255,255,.3); transition: all .4s cubic-bezier(.25,1,.5,1); }
+.lg-kaca::after { content: ""; position: absolute; inset: -1px; padding: 1px; border-radius: 999px; background: conic-gradient(from var(--lg-a1) at 50% 50%, rgba(20,32,27,.45) 0%, transparent 5% 40%, rgba(20,32,27,.45) 50%, transparent 60% 95%, rgba(20,32,27,.45) 100%), linear-gradient(rgba(255,255,255,.6), rgba(255,255,255,.6)); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite: exclude; transition: --lg-a1 .5s ease; pointer-events: none; }
+.lg-kaca:focus-within { --lg-a1: -125deg; backdrop-filter: blur(.5px); box-shadow: inset 0 .125em .125em rgba(20,32,27,.05), inset 0 -.125em .125em rgba(255,255,255,.6), 0 .15em .125em -.125em rgba(20,32,27,.2), inset 0 0 .1em .25em rgba(255,255,255,.3), 0 0 0 4px rgba(11,125,94,.14); }
+.lg-kaca input { flex: 1; min-width: 0; height: 2.6rem; border: 0; background: transparent; box-shadow: none; font: inherit; font-size: 1rem; padding: 0 .2rem; }
+.lg-kaca input:hover, .lg-kaca input:focus { border: 0; background: transparent; box-shadow: none; }
+.lg-kaca input::placeholder { color: rgba(20,32,27,.5); }
+.lg-ikon, .lg-ikon-tombol { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; flex: none; color: #14201b; }
+.lg-ikon svg, .lg-ikon-tombol svg { width: 20px; height: 20px; }
+.lg-ikon-tombol { border: 0; background: transparent; padding: 0; cursor: pointer; border-radius: 50%; }
+.lg-aksi { width: 0; overflow: hidden; transition: width .3s ease; flex: none; }
+.lg-aksi.buka { width: 2.7rem; }
+.lg-bulat { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #0b7d5e; color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: inset 0 1px 1px rgba(255,255,255,.35), 0 4px 12px rgba(11,125,94,.28); transition: transform .3s cubic-bezier(.25,1,.5,1), background .3s; }
+.lg-bulat svg { width: 20px; height: 20px; }
+.lg-bulat:hover { transform: scale(.95); background: #086a4f; }
+.lg-bulat:active { transform: scale(.9); }
+.lg-bulat:focus-visible, .lg-ikon-tombol:focus-visible, .lg-ganti:focus-visible { outline: 3px solid rgba(11,125,94,.45); outline-offset: 2px; }
+.lg-spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: lg-putar .7s linear infinite; }
+.lg-ganti { display: inline-flex; align-items: center; gap: .3rem; margin-top: .65rem; border: 0; background: none; color: #0b7d5e; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; padding: .2rem; }
+.lg-ganti svg { width: 15px; height: 15px; }
+.lg-f1 { animation: lg-f1 20s ease-in-out infinite; }
+.lg-f2 { animation: lg-f2 25s ease-in-out infinite; }
+@keyframes lg-f1 { 50% { transform: translate(-10px, 10px); } }
+@keyframes lg-f2 { 50% { transform: translate(10px, -10px); } }
+@keyframes lg-masuk { from { opacity: 0; transform: translateY(6px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+@keyframes lg-putar { to { transform: rotate(360deg); } }
+@media (min-width: 768px) { .lg-merek { left: 50%; transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lg-f1, .lg-f2, .lg-judul, .lg-isian { animation: none; } .lg-kaca, .lg-bulat, .lg-aksi { transition: none; } .lg-spinner { animation-duration: 1.4s; } }
