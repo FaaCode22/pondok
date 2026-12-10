@@ -930,9 +930,7 @@ tbody tr:hover { background: #f6faf7; }
   border: 1px solid var(--gd-rim);
   background: linear-gradient(165deg, var(--gd-gloss), transparent 32% 73%, var(--gd-gloss)), var(--gd-rail);
   box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
-    inset 0 -2px 5px var(--gd-gloss), 0 7px 20px rgb(var(--gd-dark-shadow) / 17%);
-  backdrop-filter: blur(6px) saturate(1.2);
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+    0 7px 20px rgb(var(--gd-dark-shadow) / 17%);
 }
 .gd-shell-app .gd-top {
   display: grid;
@@ -995,10 +993,7 @@ tbody tr:hover { background: #f6faf7; }
     linear-gradient(148deg, var(--gd-gloss), transparent 19% 77%, color-mix(in srgb, var(--gd-gloss) 48%, transparent)),
     var(--gd-frame);
   box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
-    inset 0 0 7px var(--gd-gloss),
     0 1px 3px rgb(var(--gd-dark-shadow) / 17%), 0 22px 72px rgb(var(--gd-dark-shadow) / 22%);
-  backdrop-filter: blur(var(--gd-panel-frost, 14px)) saturate(1.24);
-  -webkit-backdrop-filter: blur(var(--gd-panel-frost, 14px)) saturate(1.24);
 }
 .gd-shell-app .gd-stage-scroll {
   min-block-size: max(580px, calc(100svh - 135px));
@@ -1105,6 +1100,14 @@ tbody tr:hover { background: #f6faf7; }
 }
 .gd-shell-app .role-widget-content::after,
 .gd-shell-app .grid .stat::after { display: none; }
+.gd-shell-app .gd-stage-scroll .card,
+.gd-shell-app .gd-stage-scroll .role-widget-content,
+.gd-shell-app .gd-stage-scroll .grid .stat {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  contain: layout paint;
+}
+.gd-shell-app .gd-stage-scroll table { content-visibility: auto; }
 .gd-shell-app .role-widget-content .k,
 .gd-shell-app .role-widget-content .d,
 .gd-shell-app .role-widget-content .l,
