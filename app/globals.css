@@ -931,6 +931,8 @@ tbody tr:hover { background: #f6faf7; }
   background: linear-gradient(165deg, var(--gd-gloss), transparent 32% 73%, var(--gd-gloss)), var(--gd-rail);
   box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
     0 7px 20px rgb(var(--gd-dark-shadow) / 17%);
+  -webkit-backdrop-filter: blur(8px) saturate(1.25);
+  backdrop-filter: blur(8px) saturate(1.25);
 }
 .gd-shell-app .gd-top {
   display: grid;
@@ -994,6 +996,8 @@ tbody tr:hover { background: #f6faf7; }
     var(--gd-frame);
   box-shadow: inset 1px 1px 1px var(--gd-edge-light), inset -1px -1px 1px var(--gd-edge-shade),
     0 1px 3px rgb(var(--gd-dark-shadow) / 17%), 0 22px 72px rgb(var(--gd-dark-shadow) / 22%);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+  backdrop-filter: blur(6px) saturate(1.2);
 }
 .gd-shell-app .gd-stage-scroll {
   min-block-size: max(580px, calc(100svh - 135px));
