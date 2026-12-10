@@ -239,10 +239,10 @@ export default function GlassyShell({
           <div className="gd-brand">
             <span className="gd-logo" aria-hidden="true">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="" />
+              <img src="/images/logoo.png" alt="" />
             </span>
             <div>
-              <strong>PONDOK PESANTREN UNIQ MAMA GHUFRON</strong>
+              <strong>Pondok Mabar</strong>
               <small>{roleLabel}</small>
             </div>
           </div>

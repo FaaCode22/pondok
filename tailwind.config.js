@@ -41,7 +41,7 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        // Fernly / Pondok Pesantren Uniq Mama Ghufron theme
+        // Fernly / Pondok Mabar theme
         fy: {
           950: "hsl(var(--fy-950))",
           800: "hsl(var(--fy-800))",

@@ -4,7 +4,7 @@ import { login } from "@/app/actions/auth";
 import LoginForm from "@/components/LoginForm";
 
 // eslint-disable-next-line @next/next/no-img-element
-const logoImg = <img src="/logo.png" alt="" />;
+const logoImg = <img src="/images/logoo.png" alt="" />;
 
 export default async function LoginPage({ searchParams }) {
   const s = await getSession();
@@ -29,7 +29,7 @@ export default async function LoginPage({ searchParams }) {
         <g className="lg-f2"><circle cx="650" cy="450" r="150" fill="url(#lg-biru)" filter="url(#lg-b45)" opacity=".7" /><ellipse cx="50" cy="150" rx="180" ry="120" fill="#cfeee1" filter="url(#lg-b25)" opacity=".9" /></g>
       </svg>
       <div className="lg-pola" aria-hidden="true" />
-      <div className="lg-merek"><span className="lg-logo">{logoImg}</span><strong>Pondok Pesantren Uniq Mama Ghufron</strong></div>
+      <div className="lg-merek"><span className="lg-logo">{logoImg}</span><strong>Pondok Mabar</strong></div>
       <LoginForm action={login} error={error} />
     </main>
   );

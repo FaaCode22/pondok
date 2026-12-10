@@ -51,7 +51,7 @@ export default function LoginForm({ action, error }) {
     <form action={action} className="lg-form">
       <div className="lg-judul" key={langkah}>
         <h1>{langkah === "username" ? "Selamat datang" : "Password Anda"}</h1>
-        <p>{langkah === "username" ? "Masuk ke Sistem Pondok Pesantren Uniq Mama Ghufron" : `Untuk akun ${username}`}</p>
+        <p>{langkah === "username" ? "Masuk ke Sistem Pondok Mabar" : `Untuk akun ${username}`}</p>
         {error && <div className="lg-error" role="alert">{error}</div>}
       </div>
       <div className="lg-isian" hidden={langkah !== "username"}>

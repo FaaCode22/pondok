@@ -18,7 +18,7 @@ const TITLES = [
   ["/akun", "Akun Saya"],
 ];
 
-export default function MobileTitle({ fallback = "Pondok Pesantren Uniq Mama Ghufron" }) {
+export default function MobileTitle({ fallback = "Pondok Mabar" }) {
   const path = usePathname() || "";
   const match = TITLES.find(([prefix]) => path === prefix || path.startsWith(prefix + "/"));
   return <h2 className="mobile-hero-title">{match ? match[1] : fallback}</h2>;

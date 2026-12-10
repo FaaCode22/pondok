@@ -50,7 +50,7 @@ const easing = [0.22, 1, 0.36, 1] as const;
 
 export default function FernlyDashboard({
   accent = "#0b7d5e",
-  workspaceName = "Pondok Pesantren Uniq Mama Ghufron",
+  workspaceName = "Pondok Mabar",
   userName = "Pengurus Pondok",
   theme: initialTheme = "light",
   className = "",
