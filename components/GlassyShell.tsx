@@ -225,7 +225,7 @@ export default function GlassyShell({
     <div
       className="gd-app gd-shell-app"
       data-theme={theme}
-      style={{ "--gd-panel-frost": "14px" } as CSSProperties}
+      style={{ "--gd-panel-frost": "6px" } as CSSProperties}
     >
       <img
         className="gd-background"
