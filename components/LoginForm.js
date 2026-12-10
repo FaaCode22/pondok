@@ -13,9 +13,9 @@ function Ikon({ nama }) {
   return <svg {...common}><path d="M5 12h14M12 5l7 7-7 7" /></svg>;
 }
 
-function PanahKirim({ valid }) {
+function PanahKirim({ valid, onNext }) {
   const { pending } = useFormStatus();
-  return <span className={`lg-aksi${valid ? " buka" : ""}`}><button className="lg-bulat" type="submit" aria-label="Masuk" disabled={pending}>{pending ? <span className="lg-spinner" /> : <Ikon nama="arrow" />}</button></span>;
+  return <span className={`lg-aksi${valid ? " buka" : ""}`}><button className="lg-bulat" type={onNext ? "button" : "submit"} aria-label={onNext ? "Lanjutkan" : "Masuk"} disabled={pending} onClick={onNext}>{pending ? <span className="lg-spinner" /> : <Ikon nama="arrow" />}</button></span>;
 }
 
 export default function LoginForm({ action, error }) {
@@ -51,14 +51,14 @@ export default function LoginForm({ action, error }) {
     <form action={action} className="lg-form">
       <div className="lg-judul" key={langkah}>
         <h1>{langkah === "username" ? "Selamat datang" : "Password Anda"}</h1>
-        <p>{langkah === "username" ? "Masuk ke Sistem Pondok Mabar" : `Untuk akun ${username}`}</p>
+        <p>{langkah === "username" ? "Masuk ke Sistem Pondok Pesantren Uniq Mama Ghufron" : `Untuk akun ${username}`}</p>
         {error && <div className="lg-error" role="alert">{error}</div>}
       </div>
       <div className="lg-isian" hidden={langkah !== "username"}>
-        <div className="lg-kaca"><span className="lg-ikon"><Ikon nama="user" /></span><input ref={usernameRef} type="text" name="username" aria-label="Username" autoComplete="username" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} onKeyDown={lanjut} required /><PanahKirim valid={Boolean(username.trim())} /></div>
+        <div className="lg-kaca"><span className="lg-ikon"><Ikon nama="user" /></span><input ref={usernameRef} type="text" name="username" aria-label="Username" autoComplete="username" placeholder="Username" value={username} onChange={e => setUsername(e.target.value)} onKeyDown={lanjut} required={langkah === "username"} /><PanahKirim valid={Boolean(username.trim())} onNext={() => { if (username.trim()) setLangkah("password"); }} /></div>
       </div>
       <div className="lg-isian" hidden={langkah !== "password"}>
-        <div className="lg-kaca"><span className="lg-ikon">{password ? <button type="button" className="lg-ikon-tombol" aria-label={lihat ? "Sembunyikan password" : "Tampilkan password"} onClick={() => setLihat(!lihat)}><Ikon nama={lihat ? "eye-off" : "eye"} /></button> : <Ikon nama="lock" />}</span><input ref={passwordRef} type={lihat ? "text" : "password"} name="password" aria-label="Password" autoComplete="current-password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required /><PanahKirim valid={Boolean(password)} /></div>
+        <div className="lg-kaca"><span className="lg-ikon">{password ? <button type="button" className="lg-ikon-tombol" aria-label={lihat ? "Sembunyikan password" : "Tampilkan password"} onClick={() => setLihat(!lihat)}><Ikon nama={lihat ? "eye-off" : "eye"} /></button> : <Ikon nama="lock" />}</span><input ref={passwordRef} type={lihat ? "text" : "password"} name="password" aria-label="Password" autoComplete="current-password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required={langkah === "password"} /><PanahKirim valid={Boolean(password)} /></div>
         <button type="button" className="lg-ganti" onClick={gantiUsername}><Ikon nama="left" />Ganti username</button>
       </div>
     </form>

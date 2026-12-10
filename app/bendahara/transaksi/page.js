@@ -28,8 +28,10 @@ export default async function Transaksi({ searchParams }) {
 
   return (
     <>
-      <h1>Transaksi</h1>
-      <p className="sub">Periode: {judul}</p>
+      <div className="page-heading-desktop">
+        <h1>Transaksi</h1>
+        <p className="sub">Periode: {judul}</p>
+      </div>
 
       <div className="card">
         <div className="aksi" style={{ marginBottom: ".8rem" }}>

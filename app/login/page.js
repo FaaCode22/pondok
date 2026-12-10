@@ -3,6 +3,9 @@ import { getSession, HOME } from "@/lib/auth";
 import { login } from "@/app/actions/auth";
 import LoginForm from "@/components/LoginForm";
 
+// eslint-disable-next-line @next/next/no-img-element
+const logoImg = <img src="/logo.png" alt="" />;
+
 export default async function LoginPage({ searchParams }) {
   const s = await getSession();
   if (s) redirect(HOME[s.role]);
@@ -26,7 +29,7 @@ export default async function LoginPage({ searchParams }) {
         <g className="lg-f2"><circle cx="650" cy="450" r="150" fill="url(#lg-biru)" filter="url(#lg-b45)" opacity=".7" /><ellipse cx="50" cy="150" rx="180" ry="120" fill="#cfeee1" filter="url(#lg-b25)" opacity=".9" /></g>
       </svg>
       <div className="lg-pola" aria-hidden="true" />
-      <div className="lg-merek"><span className="lg-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18" /><path d="M5 21V10l7-6 7 6v11" /><path d="M10 21v-6h4v6" /></svg></span><strong>Pondok Mabar</strong></div>
+      <div className="lg-merek"><span className="lg-logo">{logoImg}</span><strong>Pondok Pesantren Uniq Mama Ghufron</strong></div>
       <LoginForm action={login} error={error} />
     </main>
   );

@@ -11,8 +11,8 @@ export default async function Notifikasi({ searchParams }) {
 
   return (
     <>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".5rem" }}>
-        <div><h1>Notifikasi</h1><p className="sub">{belum} belum dibaca.</p></div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: ".5rem", marginBottom: "1rem" }}>
+        <div className="page-heading-desktop"><h1>Notifikasi</h1><p className="sub" style={{ marginBottom: 0 }}>{belum} belum dibaca.</p></div>
         {belum > 0 && (
           <form action={tandaiDibaca}><button className="btn sec" type="submit">Tandai semua sudah dibaca</button></form>
         )}

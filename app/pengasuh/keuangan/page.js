@@ -13,8 +13,10 @@ export default async function LaporanKeuangan({ searchParams }) {
 
   return (
     <>
-      <h1>Laporan Keuangan Santri</h1>
-      <p className="sub">Periode {fmtTgl(awalHariWIB(dari))} s/d {fmtTgl(awalHariWIB(sampai))}</p>
+      <div className="page-heading-desktop">
+        <h1>Laporan Keuangan Santri</h1>
+        <p className="sub">Periode {fmtTgl(awalHariWIB(dari))} s/d {fmtTgl(awalHariWIB(sampai))}</p>
+      </div>
 
       <div className="card">
         <form className="f" style={{ gridTemplateColumns: "1fr 1fr auto auto", alignItems: "end" }}>

@@ -44,7 +44,7 @@ export default async function DetailAnak({ params, searchParams }) {
       </div>
 
       <div className="cols">
-        <div className="card">
+        <div className="card" id="izin">
           <h2>Ajukan izin</h2>
           <FormIzin
             action={ajukanIzin}
@@ -62,7 +62,7 @@ export default async function DetailAnak({ params, searchParams }) {
           <p className="mute">Izin keluar harian dicatat langsung oleh petugas keamanan.{a.gender === "P" ? " Untuk menambah penjemput, hubungi petugas keamanan." : ""}</p>
         </div>
 
-        <div className="card">
+        <div className="card" id="saldo">
           <h2>Riwayat pengambilan uang</h2>
           <table>
             <thead><tr><th>Waktu</th><th className="kanan">Jumlah</th><th className="kanan">Sisa saldo</th></tr></thead>

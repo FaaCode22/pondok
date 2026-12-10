@@ -22,8 +22,10 @@ export default async function Persetujuan({ searchParams }) {
 
   return (
     <>
-      <h1>Persetujuan Izin Pulang</h1>
-      <p className="sub">Izin pulang lebih dari 3 hari yang sudah diteruskan petugas keamanan. Anda dapat mengizinkan atau menolak.</p>
+      <div className="page-heading-desktop">
+        <h1>Persetujuan Izin Pulang</h1>
+        <p className="sub">Izin pulang lebih dari 3 hari yang sudah diteruskan petugas keamanan. Anda dapat mengizinkan atau menolak.</p>
+      </div>
       <Flash searchParams={searchParams} />
 
       {menunggu.length === 0 && <div className="card mute">Tidak ada izin yang menunggu persetujuan.</div>}

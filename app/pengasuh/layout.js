@@ -7,8 +7,8 @@ export default async function Layout({ children }) {
   const menunggu = await prisma.izin.count({ where: { status: "MENUNGGU_PENGASUH" } });
   const links = [
     { href: "/pengasuh", label: "Beranda", icon: "beranda" },
-    { href: "/pengasuh/persetujuan", label: "Persetujuan", icon: "setuju", badge: menunggu },
-    { href: "/pengasuh/keuangan", label: "Laporan Keuangan", icon: "laporan" },
+    { href: "/pengasuh/persetujuan", label: "Persetujuan izin", icon: "setuju", badge: menunggu },
+    { href: "/pengasuh/keuangan", label: "Keuangan", icon: "laporan" },
   ];
   return <Shell session={s} links={links}>{children}</Shell>;
 }

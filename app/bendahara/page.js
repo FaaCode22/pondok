@@ -5,6 +5,7 @@ import FormAksi from "@/components/FormAksi";
 import { topup, ambil } from "@/app/actions/bendahara";
 import { bagianWIB, fmt, rupiah, waLink } from "@/lib/time";
 import { BATAS_AMBIL_HARIAN, jendelaAmbilTerbuka } from "@/lib/rules";
+import RoleWidgetGrid from "@/components/RoleWidgetGrid";
 
 const PER_HALAMAN = 25;
 
@@ -49,22 +50,62 @@ export default async function Uangsaku({ searchParams }) {
 
   return (
     <>
-      <h1>Uang Saku Santri</h1>
-      <p className="sub">Terima setoran dari wali dan layani pengambilan harian.</p>
-
-      <div className="grid">
-        <div className="stat"><div className="n" style={{ fontSize: "1.3rem" }}>{rupiah(totalSaldo._sum.saldo)}</div><div className="l">Total saldo seluruh santri</div></div>
-        <div className="stat"><div className="n">{jumlahRendah}</div><div className="l">Santri dengan saldo di bawah {rupiah(BATAS_AMBIL_HARIAN)}</div></div>
-        <div className="stat">
-          <div className="n" style={{ fontSize: "1.3rem" }}>{buka ? "Dibuka" : "Ditutup"}</div>
-          <div className="l">Layanan pengambilan (16:00-17:00 WIB). Sekarang {jam} WIB.</div>
-        </div>
+      <div className="page-heading-desktop">
+        <h1>Uang Saku Santri</h1>
+        <p className="sub">Terima setoran dari wali dan layani pengambilan harian.</p>
       </div>
+
+      <RoleWidgetGrid
+        maxColumns={3}
+        rowHeight={135}
+        widgets={[
+          {
+            id: "total-saldo",
+            size: "sm",
+            variant: "compact",
+            label: "Total saldo",
+            content: (
+              <>
+                <div className="k">Total saldo seluruh santri</div>
+                <div className="n" style={{ fontSize: "1.7rem" }}>{rupiah(totalSaldo._sum.saldo)}</div>
+              </>
+            ),
+          },
+          {
+            id: "saldo-rendah",
+            size: "sm",
+            variant: "compact",
+            label: "Saldo menipis",
+            content: (
+              <>
+                <div className="k">Santri dengan saldo di bawah {rupiah(BATAS_AMBIL_HARIAN)}</div>
+                <div className="n" style={{ fontSize: "1.85rem" }}>{jumlahRendah}</div>
+              </>
+            ),
+          },
+          {
+            id: "layanan",
+            size: "sm",
+            variant: "status-dark",
+            label: "Layanan pengambilan",
+            content: (
+              <>
+                <div className="k">Layanan pengambilan</div>
+                <div className="n" style={{ fontSize: "1.55rem", display: "flex", alignItems: "center", gap: ".55rem", marginTop: ".35rem" }}>
+                  <span className={`status-dot ${buka ? "open" : "closed"}`} aria-hidden="true" />
+                  <span>{buka ? "Dibuka" : "Ditutup"}</span>
+                </div>
+                <div className="l">16:00&ndash;17:00 WIB. Sekarang {jam} WIB.</div>
+              </>
+            ),
+          },
+        ]}
+      />
 
       <div className="cols">
         <div className="card">
           <h2>Terima uang saku dari wali (top-up)</h2>
-          <FormAksi action={topup} label="Simpan setoran" pendingLabel="Menyimpan...">
+          <FormAksi action={topup} label="Simpan setoran" pendingLabel="Menyimpan..." kelas="btn full">
             <label>Santri tujuan<SantriPicker santri={pilihan} id="santri-topup" /></label>
             <label>Jumlah (Rp)<input type="number" name="jumlah" min="1000" step="1000" required placeholder="mis. 100000" /></label>
             <label>Catatan (opsional)<input name="catatan" placeholder="mis. dititipkan Ayah" /></label>
@@ -75,7 +116,7 @@ export default async function Uangsaku({ searchParams }) {
           <h2>Pengambilan uang saku</h2>
           {!buka && <div className="banner">Pengambilan hanya dilayani pukul 16:00-17:00 WIB. Saat ini ditutup.</div>}
           <p className="mute">Maksimal {rupiah(BATAS_AMBIL_HARIAN)} per santri per hari.</p>
-          <FormAksi action={ambil} label={buka ? "Catat pengambilan" : "Ditutup (di luar 16:00-17:00)"} pendingLabel="Menyimpan..." disabled={!buka}>
+          <FormAksi action={ambil} label={buka ? "Catat pengambilan" : "Ditutup (di luar 16:00-17:00)"} pendingLabel="Menyimpan..." disabled={!buka} kelas="btn full">
             <label>Santri<SantriPicker santri={pilihan} id="santri-ambil" /></label>
             <label>Jumlah (Rp)<input type="number" name="jumlah" min="1000" max={BATAS_AMBIL_HARIAN} step="1000" required placeholder="maks. 20000" /></label>
           </FormAksi>
@@ -100,11 +141,11 @@ export default async function Uangsaku({ searchParams }) {
               const rendah = s.saldo < BATAS_AMBIL_HARIAN;
               return (
                 <tr key={s.id}>
-                  <td>{s.nama}<div className="mute">{s.nis} | {s.gender === "L" ? "Putra" : "Putri"}</div></td>
+                  <td><b>{s.nama}</b><div className="mute">{s.nis} | {s.gender === "L" ? "Putra" : "Putri"}</div></td>
                   <td>{s.kelas}</td>
-                  <td className="kanan"><b>{rupiah(s.saldo)}</b>{rendah && <div><span className="badge warn">Menipis</span></div>}</td>
+                  <td className="kanan"><b>{rupiah(s.saldo)}</b>{rendah && <div style={{ marginTop: ".2rem" }}><span className="badge warn">Menipis</span></div>}</td>
                   <td>{s.wali.nama}<div className="mute">{s.wali.phone || "-"}</div></td>
-                  <td>
+                  <td style={{ textAlign: "right" }}>
                     {rendah && s.wali.phone && (
                       <a className="btn wa kecil" target="_blank" rel="noopener noreferrer"
                         href={waLink(s.wali.phone, `Assalamu'alaikum ${s.wali.nama}. Kami dari bendahara pondok. Saldo uang saku ananda ${s.nama} saat ini ${rupiah(s.saldo)} (di bawah ${rupiah(BATAS_AMBIL_HARIAN)}). Mohon berkenan mengirim uang saku tambahan. Terima kasih.`)}>
@@ -136,9 +177,9 @@ export default async function Uangsaku({ searchParams }) {
             {transaksi.map((t) => (
               <tr key={t.id}>
                 <td>{fmt(t.createdAt)}</td>
-                <td>{t.santri.nama}<div className="mute">{t.santri.nis}</div></td>
+                <td><b>{t.santri.nama}</b><div className="mute">{t.santri.nis}</div></td>
                 <td><span className={`badge ${t.jenis === "TOPUP" ? "ok" : "warn"}`}>{t.jenis === "TOPUP" ? "Setoran" : "Pengambilan"}</span></td>
-                <td className="kanan">{t.jenis === "TOPUP" ? "+" : "-"}{rupiah(t.jumlah)}</td>
+                <td className="kanan"><b>{t.jenis === "TOPUP" ? "+" : "-"}{rupiah(t.jumlah)}</b></td>
                 <td className="kanan">{rupiah(t.saldoSetelah)}</td>
               </tr>
             ))}
